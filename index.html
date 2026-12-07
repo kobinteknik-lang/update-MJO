@@ -20,7 +20,6 @@
 }
 
 :root {
-    /* Aksen teredam agar nyaman ditatap lama */
     --cyber-yellow: #e2d43b;
     --cyber-yellow-bright: #ede15c;
     --cyber-yellow-dim: rgba(226, 212, 59, 0.12);
@@ -29,25 +28,23 @@
     --neon-cyan-dim: rgba(56, 217, 232, 0.11);
 
     --neon-crimson: #f25c84;
-    --neon-crimson-dim: rgba(242, 92, 132, 0.14);
+    --neon-crimson-dim: rgba(242, 92, 132, 0.13);
 
     --neon-orange: #f08c3a;
-    --neon-orange-dim: rgba(240, 140, 58, 0.14);
+    --neon-orange-dim: rgba(240, 140, 58, 0.13);
 
     --acid-green: #34d399;
-    --acid-green-dim: rgba(52, 211, 153, 0.13);
+    --acid-green-dim: rgba(52, 211, 153, 0.12);
 
-    /* Latar slate gelap untuk mengurangi kontras ekstrem */
     --void-bg: #0f1218;
     --panel-bg: #151a23;
     --panel-elevated: #1b222e;
     --input-bg: #11151d;
-    --topbar-bg: rgba(17, 21, 29, 0.96);
+    --topbar-bg: rgba(17, 21, 29, 0.97);
 
-    /* Teks putih lembut agar tajam dan tidak perih */
     --text-main: #e2e8f0;
     --text-secondary: #9aa5b4;
-    --text-muted: #647182;
+    --text-muted: #6c788a;
 
     --border-cyber: #263040;
     --border-cyan: rgba(56, 217, 232, 0.28);
@@ -56,9 +53,9 @@
     --font-tech: 'Chakra Petch', sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    --chamfer-sm: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-    --chamfer-md: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-    --chamfer-btn: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    --chamfer-sm: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    --chamfer-md: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    --radius-btn: 4px;
 
     --ease-cyber: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -67,18 +64,23 @@ body {
     font-family: var(--font-body);
     background-color: var(--void-bg);
     background-image:
-        linear-gradient(rgba(56, 217, 232, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 217, 232, 0.02) 1px, transparent 1px);
+        linear-gradient(rgba(56, 217, 232, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 217, 232, 0.018) 1px, transparent 1px);
     background-size: 40px 40px;
     color: var(--text-main);
     min-height: 100vh;
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
 
-button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .data-table tbody tr, .page-btn {
-    transition: transform 0.2s var(--ease-cyber), background-color 0.2s var(--ease-cyber), border-color 0.2s var(--ease-cyber), color 0.18s ease, opacity 0.2s ease;
+button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .data-table tbody tr, .page-btn, .filter-chip {
+    transition: transform 0.18s var(--ease-cyber), background-color 0.18s var(--ease-cyber), border-color 0.18s var(--ease-cyber), color 0.16s ease, opacity 0.18s ease;
+}
+
+:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
 }
 
 /* =========================================================
@@ -90,50 +92,51 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 }
 
 @keyframes hudReveal {
-    0% { opacity: 0; transform: translateY(12px); }
+    0% { opacity: 0; transform: translateY(10px); }
     100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes rowSlide {
-    0% { opacity: 0; transform: translateX(-8px); }
+    0% { opacity: 0; transform: translateX(-6px); }
     100% { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes kpiGlitchPop {
     0% { transform: scale(1); }
-    45% { transform: scale(1.06); color: var(--cyber-yellow); }
+    45% { transform: scale(1.05); color: var(--cyber-yellow); }
     100% { transform: scale(1); }
 }
 
 @keyframes toastSlide {
-    0% { opacity: 0; transform: translateX(24px); }
+    0% { opacity: 0; transform: translateX(20px); }
     100% { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes modalPop {
-    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+    0% { opacity: 0; transform: scale(0.97) translateY(8px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.hud-enter { animation: hudReveal 0.35s var(--ease-cyber) both; }
-.kpi-flash { animation: kpiGlitchPop 0.3s var(--ease-cyber); }
+.hud-enter { animation: hudReveal 0.32s var(--ease-cyber) both; }
+.kpi-flash { animation: kpiGlitchPop 0.28s var(--ease-cyber); }
 
 /* =========================================================
    TOPBAR & HUD HEADER
 ========================================================= */
 .topbar {
-    height: 68px;
+    min-height: 68px;
     background: var(--topbar-bg);
     border-bottom: 1px solid var(--border-cyber);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 8px 24px;
     position: sticky;
     top: 0;
     z-index: 100;
+    gap: 12px;
 }
 
 .topbar::after {
@@ -144,7 +147,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     right: 0;
     height: 2px;
     background: linear-gradient(90deg, var(--cyber-yellow) 0%, var(--cyber-yellow) 25%, var(--neon-cyan) 25%, var(--neon-cyan) 75%, var(--neon-crimson) 75%, var(--neon-crimson) 100%);
-    opacity: 0.7;
+    opacity: 0.65;
     pointer-events: none;
 }
 
@@ -155,7 +158,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     height: 40px;
     background: var(--cyber-yellow);
     color: #11151d;
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -171,7 +174,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     color: var(--text-main);
     display: flex;
@@ -197,7 +200,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 11px;
     color: var(--neon-cyan);
-    letter-spacing: 0.7px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
 }
 
@@ -207,9 +210,9 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.7px;
-    padding: 6px 12px;
-    clip-path: var(--chamfer-btn);
+    letter-spacing: 0.6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-btn);
     background: var(--panel-elevated);
     border: 1px solid var(--border-cyber);
     color: var(--acid-green);
@@ -219,14 +222,14 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 
 .clock {
     font-family: var(--font-tech);
-    font-size: 14px;
+    font-size: 13px;
     color: var(--neon-cyan);
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     background: var(--input-bg);
-    padding: 6px 13px;
+    padding: 6px 12px;
     border: 1px solid var(--border-cyber);
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
 }
 
 .user-box {
@@ -235,14 +238,14 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     gap: 10px;
     padding: 5px 12px;
     border: 1px solid var(--border-cyber);
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     background: var(--panel-bg);
 }
 
 .user-avatar {
     width: 28px;
     height: 28px;
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     background: var(--neon-cyan);
     color: #11151d;
     display: flex;
@@ -259,18 +262,20 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 10px;
     padding: 2px 7px;
+    border-radius: 3px;
     background: var(--cyber-yellow-dim);
     border: 1px solid var(--border-yellow);
     color: var(--cyber-yellow);
     font-weight: 700;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
+    margin-left: 4px;
 }
 
-.container { max-width: 1540px; margin: auto; padding: 24px 24px 52px; }
+.container { max-width: 1540px; margin: auto; padding: 22px 24px 52px; }
 
 /* =========================================================
-   LOGIN SCREEN (CYBER TERMINAL)
+   LOGIN SCREEN
 ========================================================= */
 .login-wrapper {
     min-height: calc(100vh - 68px);
@@ -302,7 +307,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     left: 16px;
     font-family: var(--font-tech);
     font-size: 10px;
-    letter-spacing: 0.9px;
+    letter-spacing: 0.8px;
     color: var(--text-muted);
 }
 
@@ -311,7 +316,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     height: 54px;
     margin: 6px auto 14px;
     background: var(--cyber-yellow);
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     color: #11151d;
     display: flex;
     align-items: center;
@@ -326,7 +331,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 21px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
     color: var(--text-main);
 }
@@ -361,14 +366,14 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 .password-toggle:hover { color: var(--cyber-yellow); }
 
 /* =========================================================
-   PAGE HEADING
+   PAGE HEADING & SHIFT BRIEFING STRIP
 ========================================================= */
 .page-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--border-cyber);
@@ -389,7 +394,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-family: var(--font-tech);
     font-size: 21px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     color: var(--text-main);
     display: flex;
@@ -414,7 +419,65 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     padding-left: 15px;
 }
 
-.heading-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.heading-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.briefing-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-cyber);
+    border-left: 3px solid var(--neon-orange);
+    border-radius: var(--radius-btn);
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.briefing-items {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--text-secondary);
+}
+
+.briefing-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+}
+
+.briefing-metric strong {
+    font-family: var(--font-tech);
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+.briefing-metric.urgent strong { color: var(--neon-crimson); }
+.briefing-metric.warn strong { color: var(--cyber-yellow); }
+
+.quick-filter-btn {
+    background: var(--neon-crimson-dim);
+    border: 1px solid rgba(242, 92, 132, 0.4);
+    color: #ff9ab5;
+    border-radius: var(--radius-btn);
+    padding: 5px 10px;
+    font-family: var(--font-tech);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.quick-filter-btn:hover {
+    background: var(--neon-crimson);
+    color: #ffffff;
+}
 
 /* =========================================================
    KPI CARDS
@@ -442,7 +505,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 .kpi-card::after {
     content: "SYS // 0" attr(data-idx);
     position: absolute;
-    top: 6px;
+    top: 7px;
     right: 14px;
     font-family: var(--font-tech);
     font-size: 9px;
@@ -465,7 +528,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 .kpi-icon {
     width: 40px;
     height: 40px;
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -551,6 +614,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     color: var(--neon-cyan);
     background: var(--neon-cyan-dim);
     border: 1px solid var(--border-cyan);
+    border-radius: 3px;
     padding: 1px 7px;
 }
 
@@ -560,6 +624,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     color: var(--cyber-yellow);
     background: var(--cyber-yellow-dim);
     border: 1px solid var(--border-yellow);
+    border-radius: 3px;
     padding: 1px 7px;
 }
 
@@ -567,7 +632,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 
 .area-list { overflow-y: auto; flex-grow: 1; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
 .area-list::-webkit-scrollbar { width: 5px; }
-.area-list::-webkit-scrollbar-thumb { background: var(--border-cyber); }
+.area-list::-webkit-scrollbar-thumb { background: var(--border-cyber); border-radius: 3px; }
 
 .area-item {
     display: flex;
@@ -577,6 +642,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     padding: 8px 12px;
     border: 1px solid var(--border-cyber);
     border-left: 3px solid var(--cyber-yellow);
+    border-radius: 3px;
     font-size: 13px;
     cursor: pointer;
     animation: rowSlide 0.28s var(--ease-cyber) both;
@@ -605,6 +671,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     background: var(--cyber-yellow-dim);
     color: var(--cyber-yellow);
     border: 1px solid var(--border-yellow);
+    border-radius: 3px;
     padding: 2px 8px;
     font-weight: 700;
     font-size: 11px;
@@ -654,6 +721,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-size: 10px;
     font-weight: 700;
     padding: 3px 8px;
+    border-radius: 3px;
     background: var(--acid-green-dim);
     border: 1px solid rgba(52, 211, 153, 0.4);
     color: var(--acid-green);
@@ -665,6 +733,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-size: 11px;
     font-weight: 700;
     padding: 4px 10px;
+    border-radius: 3px;
     background: var(--neon-cyan-dim);
     border: 1px solid var(--border-cyan);
     color: var(--neon-cyan);
@@ -673,7 +742,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 
 .card-body { padding: 18px; }
 .form-group { margin-bottom: 13px; }
-.form-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.form-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 6px; }
 
 .form-label {
     display: block;
@@ -692,10 +761,11 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     background: var(--neon-cyan-dim);
     border: 1px solid var(--border-cyan);
     color: var(--neon-cyan);
+    border-radius: 3px;
     font-family: var(--font-tech);
     font-size: 10px;
     font-weight: 700;
-    padding: 1px 7px;
+    padding: 2px 8px;
     cursor: pointer;
 }
 
@@ -704,6 +774,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 .form-control, select, textarea {
     width: 100%;
     border: 1px solid var(--border-cyber);
+    border-radius: var(--radius-btn);
     background: var(--input-bg);
     color: var(--text-main);
     padding: 9px 11px;
@@ -736,12 +807,12 @@ textarea { resize: vertical; min-height: 84px; }
 ========================================================= */
 .btn {
     border: 1px solid transparent;
-    clip-path: var(--chamfer-btn);
-    padding: 9px 16px;
+    border-radius: var(--radius-btn);
+    padding: 9px 15px;
     font-family: var(--font-tech);
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     cursor: pointer;
     display: inline-flex;
@@ -784,36 +855,107 @@ textarea { resize: vertical; min-height: 84px; }
     gap: 10px;
 }
 
+.active-filters-bar {
+    padding: 8px 16px;
+    background: rgba(21, 26, 35, 0.85);
+    border-bottom: 1px solid var(--border-cyber);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.active-filters-label {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--cyber-yellow-dim);
+    border: 1px solid var(--border-yellow);
+    color: var(--cyber-yellow);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-family: var(--font-tech);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-chip:hover {
+    background: var(--neon-crimson-dim);
+    border-color: rgba(242, 92, 132, 0.45);
+    color: #ff9ab5;
+}
+
 .search-box { position: relative; }
 .search-box input { padding-left: 32px; }
-.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--neon-cyan); font-size: 12px; }
+.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--neon-cyan); font-size: 12px; pointer-events: none; }
 
-.table-wrapper { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; min-width: 880px; }
+.table-wrapper { overflow-x: auto; max-height: 620px; overflow-y: auto; }
+.table-wrapper::-webkit-scrollbar { width: 6px; height: 6px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--border-cyber); border-radius: 3px; }
+
+.data-table { width: 100%; border-collapse: collapse; min-width: 900px; }
 
 .data-table th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
     background: #121720;
     color: var(--neon-cyan);
     font-family: var(--font-tech);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     font-weight: 700;
     padding: 12px 14px;
     text-align: left;
     border-bottom: 1px solid var(--border-cyber);
+    user-select: none;
 }
+
+.data-table th.sortable { cursor: pointer; }
+.data-table th.sortable:hover { color: var(--cyber-yellow); background: #171e2b; }
+.sort-arrow { font-size: 10px; opacity: 0.65; margin-left: 4px; }
+.data-table th.sorted .sort-arrow { color: var(--cyber-yellow); opacity: 1; }
 
 .data-table td {
     padding: 12px 14px;
-    border-bottom: 1px solid rgba(38, 48, 64, 0.7);
+    border-bottom: 1px solid rgba(38, 48, 64, 0.65);
     font-size: 13px;
     color: var(--text-secondary);
     vertical-align: middle;
 }
 
+.data-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.012);
+}
+
+.data-table tbody tr.row-critical {
+    border-left: 3px solid var(--neon-crimson);
+    background: rgba(242, 92, 132, 0.035);
+}
+
 .data-table tbody tr { animation: rowSlide 0.25s var(--ease-cyber) both; cursor: pointer; }
-.data-table tbody tr:hover { background: rgba(56, 217, 232, 0.05); }
+.data-table tbody tr:hover { background: rgba(56, 217, 232, 0.06); }
+
+.age-tag {
+    display: inline-block;
+    margin-top: 2px;
+    font-family: var(--font-tech);
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+
+.age-tag.stale { color: var(--neon-orange); font-weight: 700; }
 
 .desc-cell {
     max-width: 265px;
@@ -839,6 +981,7 @@ textarea { resize: vertical; min-height: 84px; }
     background: rgba(226, 212, 59, 0.08);
     padding: 3px 8px;
     border: 1px solid var(--border-yellow);
+    border-radius: 3px;
     display: inline-block;
 }
 
@@ -846,10 +989,11 @@ textarea { resize: vertical; min-height: 84px; }
     display: inline-flex;
     align-items: center;
     padding: 3px 8px;
+    border-radius: 3px;
     font-family: var(--font-tech);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
 }
 
@@ -857,7 +1001,7 @@ textarea { resize: vertical; min-height: 84px; }
 .badge-progress { color: var(--cyber-yellow); background: var(--cyber-yellow-dim); border: 1px solid var(--border-yellow); }
 .badge-done { color: var(--acid-green); background: var(--acid-green-dim); border: 1px solid rgba(52, 211, 153, 0.4); }
 
-.badge-high { color: #ffffff; background: #d93863; border: 1px solid #ff85a6; }
+.badge-high { color: #ffffff; background: #c9325b; border: 1px solid #ff85a6; }
 .badge-medium { color: #f6ad6e; background: var(--neon-orange-dim); border: 1px solid rgba(240, 140, 58, 0.4); }
 .badge-low { color: var(--neon-cyan); background: var(--neon-cyan-dim); border: 1px solid var(--border-cyan); }
 
@@ -865,6 +1009,7 @@ textarea { resize: vertical; min-height: 84px; }
 .action-btn {
     width: 28px;
     height: 28px;
+    border-radius: 3px;
     border: 1px solid var(--border-cyber);
     background: var(--input-bg);
     color: var(--text-main);
@@ -900,6 +1045,7 @@ textarea { resize: vertical; min-height: 84px; }
     min-width: 30px;
     height: 30px;
     padding: 0 9px;
+    border-radius: 3px;
     border: 1px solid var(--border-cyber);
     background: var(--panel-bg);
     color: var(--text-main);
@@ -917,7 +1063,7 @@ textarea { resize: vertical; min-height: 84px; }
 .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* =========================================================
-   MODALS (HUD DIALOGS)
+   MODALS
 ========================================================= */
 .modal-backdrop {
     position: fixed;
@@ -933,7 +1079,7 @@ textarea { resize: vertical; min-height: 84px; }
 
 .modal-box {
     width: 100%;
-    max-width: 540px;
+    max-width: 560px;
     background: var(--panel-bg);
     border: 1px solid var(--border-cyan);
     border-top: 3px solid var(--cyber-yellow);
@@ -964,6 +1110,7 @@ textarea { resize: vertical; min-height: 84px; }
 .modal-close {
     background: transparent;
     border: 1px solid var(--border-cyber);
+    border-radius: 3px;
     color: var(--text-secondary);
     width: 28px;
     height: 28px;
@@ -980,6 +1127,7 @@ textarea { resize: vertical; min-height: 84px; }
     background: var(--input-bg);
     border: 1px solid var(--border-cyber);
     border-left: 2px solid var(--neon-cyan);
+    border-radius: 3px;
     padding: 10px 12px;
 }
 
@@ -1013,7 +1161,7 @@ textarea { resize: vertical; min-height: 84px; }
     background: var(--panel-elevated);
     border: 1px solid var(--border-cyber);
     border-left: 4px solid var(--cyber-yellow);
-    clip-path: var(--chamfer-btn);
+    border-radius: var(--radius-btn);
     padding: 12px 14px;
     font-size: 13px;
     font-weight: 500;
@@ -1025,7 +1173,7 @@ textarea { resize: vertical; min-height: 84px; }
 .loading-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(11, 14, 20, 0.8);
+    background: rgba(11, 14, 20, 0.78);
     backdrop-filter: blur(3px);
     z-index: 9998;
     display: flex;
@@ -1066,7 +1214,7 @@ textarea { resize: vertical; min-height: 84px; }
 @media(max-width: 900px) {
     .main-grid { grid-template-columns: 1fr; }
     .filter-bar { grid-template-columns: 1fr 1fr; }
-    .topbar { padding: 0 16px; }
+    .topbar { padding: 8px 16px; }
     .container { padding: 16px; }
 }
 @media(max-width: 640px) {
@@ -1105,7 +1253,7 @@ textarea { resize: vertical; min-height: 84px; }
 <section id="loginPage" class="login-wrapper">
     <div class="login-frame">
         <div class="login-card">
-            <span class="login-tag">SEC-ACCESS // v2.7</span>
+            <span class="login-tag">SEC-ACCESS // v2.8</span>
             <div class="login-logo">WR</div>
             <h1>Terminal Login</h1>
             <p>Otorisasi Sistem Engineering Maintenance</p>
@@ -1136,6 +1284,16 @@ textarea { resize: vertical; min-height: 84px; }
             <button id="btnRefresh" class="btn btn-primary">Sync Server</button>
         </div>
     </div>
+
+    <!-- SHIFT BRIEFING SUMMARY -->
+    <section class="briefing-strip hud-enter" style="animation-delay: 0.05s;" aria-label="Ringkasan antrean prioritas">
+        <div class="briefing-items">
+            <span class="briefing-metric urgent"><span>Antrean HIGH Aktif:</span> <strong id="highActiveCount">0</strong></span>
+            <span class="briefing-metric warn"><span>Backlog Belum Selesai:</span> <strong id="activeBacklogCount">0</strong></span>
+            <span class="briefing-metric"><span>Tingkat Penyelesaian:</span> <strong id="completionRateText">0%</strong></span>
+        </div>
+        <button type="button" id="btnFilterHighOpen" class="quick-filter-btn">Fokus Prioritas HIGH</button>
+    </section>
 
     <!-- KPI CARDS -->
     <section class="kpi-grid">
@@ -1202,7 +1360,7 @@ textarea { resize: vertical; min-height: 84px; }
                         <datalist id="areaSuggestions"></datalist>
                     </div>
                     <div class="form-group"><label class="form-label">Deskripsi Kendala *</label><textarea id="deskripsi" placeholder="Jelaskan gejala kerusakan atau kebutuhan perbaikan..." required></textarea></div>
-                    
+
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label">Prioritas</label>
@@ -1243,17 +1401,21 @@ textarea { resize: vertical; min-height: 84px; }
                 <input id="filterDate" class="form-control" type="date">
                 <button id="clearFilter" class="btn btn-secondary" type="button">Reset</button>
             </div>
+            <div id="activeFiltersBar" class="active-filters-bar hidden">
+                <span class="active-filters-label">Filter Aktif:</span>
+                <div id="activeFiltersChips" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            </div>
             <div class="table-wrapper">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>ID Tiket</th>
-                            <th>Waktu</th>
-                            <th>Requestor</th>
-                            <th>Area</th>
+                            <th class="sortable" data-sort="id">ID Tiket <span class="sort-arrow">⇅</span></th>
+                            <th class="sortable sorted" data-sort="time">Waktu <span class="sort-arrow">↓</span></th>
+                            <th class="sortable" data-sort="requestor">Requestor <span class="sort-arrow">⇅</span></th>
+                            <th class="sortable" data-sort="area">Area <span class="sort-arrow">⇅</span></th>
                             <th>Deskripsi Kendala</th>
-                            <th>Prioritas</th>
-                            <th>Status</th>
+                            <th class="sortable" data-sort="priority">Prioritas <span class="sort-arrow">⇅</span></th>
+                            <th class="sortable" data-sort="status">Status <span class="sort-arrow">⇅</span></th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -1314,6 +1476,7 @@ textarea { resize: vertical; min-height: 84px; }
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnpj8BPh30Dkpyrmq2wt9S0fFOCEBF6EBq2hqWSvRQybIz5QKZe2EcrHPW3ahlXgGX/exec";
+const CACHE_KEY = "wr_kobin_cache_v1";
 let statusChartInstance = null;
 let priorityChartInstance = null;
 
@@ -1322,6 +1485,8 @@ const AppState = {
     filteredData: [],
     currentPage: 1,
     pageSize: 10,
+    sortField: 'time',
+    sortDir: 'desc',
     isSubmitting: false,
     pendingDeleteId: null
 };
@@ -1348,6 +1513,16 @@ function normPriority(val) {
     const p = String(val || 'MEDIUM').trim().toUpperCase();
     if (['HIGH', 'MEDIUM', 'LOW'].includes(p)) return p;
     return 'MEDIUM';
+}
+
+function priorityRank(p) {
+    const n = normPriority(p);
+    return n === 'HIGH' ? 3 : n === 'MEDIUM' ? 2 : 1;
+}
+
+function statusRank(s) {
+    const n = normStatus(s);
+    return n === 'OPEN' ? 3 : n === 'PROGRESS' ? 2 : 1;
 }
 
 function cleanArea(val) {
@@ -1395,19 +1570,62 @@ function parseTimeParts(val) {
     return { hh: '00', mm: '00', display: raw || '-' };
 }
 
-function sortTicketsNewestFirst(list) {
+function getTicketAgeInfo(item) {
+    const dStr = formatDateInput(item.tanggal);
+    const tStr = parseTimeParts(item.jam).display;
+    if (!dStr || !/^\d{2}:\d{2}$/.test(tStr)) return { text: '', isStale: false };
+    const dt = new Date(`${dStr}T${tStr}:00`);
+    if (isNaN(dt.getTime())) return { text: '', isStale: false };
+    const diffMs = Date.now() - dt.getTime();
+    if (diffMs < 0) return { text: 'Baru saja', isStale: false };
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 60) return { text: `${mins}m lalu`, isStale: false };
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) {
+        const remM = mins % 60;
+        const isStale = normStatus(item.status) !== 'DONE' && hours >= 8;
+        return { text: `${hours}j ${remM}m lalu`, isStale };
+    }
+    const days = Math.floor(hours / 24);
+    const isStale = normStatus(item.status) !== 'DONE' && days >= 1;
+    return { text: `${days}h lalu`, isStale };
+}
+
+function sortTickets(list, field = AppState.sortField, dir = AppState.sortDir) {
+    const mult = dir === 'asc' ? 1 : -1;
     return [...list].sort((a, b) => {
+        if (field === 'priority') {
+            const diff = priorityRank(a.priority) - priorityRank(b.priority);
+            if (diff !== 0) return diff * mult;
+        } else if (field === 'status') {
+            const diff = statusRank(a.status) - statusRank(b.status);
+            if (diff !== 0) return diff * mult;
+        } else if (field === 'id') {
+            const numA = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
+            const numB = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
+            if (numA !== numB) return (numA - numB) * mult;
+            return String(a.id || '').localeCompare(String(b.id || '')) * mult;
+        } else if (field === 'requestor') {
+            const c = String(a.requestor || '').localeCompare(String(b.requestor || ''));
+            if (c !== 0) return c * mult;
+        } else if (field === 'area') {
+            const c = cleanArea(a.area).localeCompare(cleanArea(b.area));
+            if (c !== 0) return c * mult;
+        }
+
         const dateA = formatDateInput(a.tanggal) || '0000-00-00';
         const dateB = formatDateInput(b.tanggal) || '0000-00-00';
         const timeA = parseTimeParts(a.jam).display;
         const timeB = parseTimeParts(b.jam).display;
         const stampA = `${dateA} ${timeA}`;
         const stampB = `${dateB} ${timeB}`;
-        if (stampB !== stampA) return stampB.localeCompare(stampA);
+        if (stampA !== stampB) {
+            return field === 'time' ? stampA.localeCompare(stampB) * mult : stampB.localeCompare(stampA);
+        }
 
         const numA = parseInt(String(a.id || '').replace(/\D/g, ''), 10) || 0;
         const numB = parseInt(String(b.id || '').replace(/\D/g, ''), 10) || 0;
-        return numB - numA;
+        return (numB - numA);
     });
 }
 
@@ -1474,7 +1692,7 @@ function initCharts() {
             responsive: true,
             maintainAspectRatio: false,
             cutout: '66%',
-            animation: { duration: 500, easing: 'easeOutQuart' },
+            animation: { duration: 450, easing: 'easeOutQuart' },
             plugins: {
                 legend: {
                     position: 'bottom',
@@ -1492,14 +1710,14 @@ function initCharts() {
             datasets: [{
                 data: [0, 0, 0],
                 backgroundColor: ['#f25c84', '#f08c3a', '#38d9e8'],
-                borderRadius: 2,
+                borderRadius: 3,
                 barThickness: 34
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 500, easing: 'easeOutQuart' },
+            animation: { duration: 450, easing: 'easeOutQuart' },
             plugins: { legend: { display: false } },
             scales: {
                 x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { family: 'Chakra Petch', weight: 'bold', size: 12 } } },
@@ -1630,6 +1848,15 @@ async function apiPost(payload) {
     return await res.json();
 }
 
+function applyDataset(rawList, fromCache = false) {
+    AppState.allData = sortTickets(Array.isArray(rawList) ? rawList : [], AppState.sortField, AppState.sortDir);
+    applyFilters(false);
+    updateChartsData(AppState.allData);
+    if (fromCache) {
+        setSyncState('error', 'NET // CACHE');
+    }
+}
+
 async function loadData() {
     setSyncState('syncing', 'NET // SYNCING...');
     $('loadingOverlay').style.display = 'flex';
@@ -1638,9 +1865,10 @@ async function loadData() {
         const json = await res.json();
         if (json.success) {
             const rawList = Array.isArray(json.data) ? json.data : [];
-            AppState.allData = sortTicketsNewestFirst(rawList);
-            applyFilters(false);
-            updateChartsData(AppState.allData);
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: rawList }));
+            } catch {}
+            applyDataset(rawList, false);
             const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
             setSyncState('ok', `SYNC // ${nowStr}`);
         } else {
@@ -1648,8 +1876,16 @@ async function loadData() {
             showToast(json.message || 'Gagal memuat data dari server.', 'error');
         }
     } catch (err) {
-        setSyncState('error', 'NET // OFFLINE');
-        showToast('Koneksi server terputus.', 'error');
+        let loadedCache = false;
+        try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
+                applyDataset(cached.data, true);
+                loadedCache = true;
+            }
+        } catch {}
+        setSyncState('error', loadedCache ? 'OFFLINE // CACHE' : 'NET // OFFLINE');
+        showToast(loadedCache ? 'Koneksi terputus — menampilkan data cache lokal.' : 'Koneksi server terputus.', 'error');
     } finally {
         $('loadingOverlay').style.display = 'none';
     }
@@ -1663,13 +1899,49 @@ function syncActiveKpiHighlight() {
     });
 }
 
+function renderActiveFilterChips() {
+    const bar = $('activeFiltersBar');
+    const chipsBox = $('activeFiltersChips');
+    chipsBox.innerHTML = '';
+
+    const search = $('searchInput').value.trim();
+    const status = $('filterStatus').value;
+    const priority = $('filterPriority').value;
+    const date = $('filterDate').value;
+
+    const chips = [];
+    if (search) chips.push({ label: `Cari: "${search}"`, clear: () => { $('searchInput').value = ''; } });
+    if (status) chips.push({ label: `Status: ${status}`, clear: () => { $('filterStatus').value = ''; } });
+    if (priority) chips.push({ label: `Prioritas: ${priority}`, clear: () => { $('filterPriority').value = ''; } });
+    if (date) chips.push({ label: `Tanggal: ${date}`, clear: () => { $('filterDate').value = ''; } });
+
+    if (chips.length === 0) {
+        bar.classList.add('hidden');
+        return;
+    }
+
+    bar.classList.remove('hidden');
+    chips.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip';
+        btn.title = 'Klik untuk menghapus filter ini';
+        btn.innerHTML = `${escapeHtml(ch.label)} <span>×</span>`;
+        btn.addEventListener('click', () => {
+            ch.clear();
+            applyFilters(true);
+        });
+        chipsBox.appendChild(btn);
+    });
+}
+
 function applyFilters(resetPage = true) {
     const search = $('searchInput').value.trim().toLowerCase();
     const status = $('filterStatus').value;
     const priority = $('filterPriority').value;
     const date = $('filterDate').value;
 
-    AppState.filteredData = AppState.allData.filter(item => {
+    const matched = AppState.allData.filter(item => {
         const matchSearch = !search || [item.id, item.requestor, item.area, item.deskripsi, item.keterangan]
             .map(v => String(v || ''))
             .join(' ')
@@ -1682,6 +1954,8 @@ function applyFilters(resetPage = true) {
         return matchSearch && matchStatus && matchPriority && matchDate;
     });
 
+    AppState.filteredData = sortTickets(matched, AppState.sortField, AppState.sortDir);
+
     if (resetPage) AppState.currentPage = 1;
 
     const totalPages = Math.max(1, Math.ceil(AppState.filteredData.length / AppState.pageSize));
@@ -1689,21 +1963,50 @@ function applyFilters(resetPage = true) {
 
     $('filteredCounterPill').textContent = `${AppState.filteredData.length} RECORDS`;
     syncActiveKpiHighlight();
+    renderActiveFilterChips();
+    updateSortHeaders();
     renderTable();
     renderPagination();
     updateKPIs();
 }
 
+function updateSortHeaders() {
+    document.querySelectorAll('.data-table th.sortable').forEach(th => {
+        const field = th.getAttribute('data-sort');
+        const arrow = th.querySelector('.sort-arrow');
+        if (field === AppState.sortField) {
+            th.classList.add('sorted');
+            if (arrow) arrow.textContent = AppState.sortDir === 'asc' ? '↑' : '↓';
+        } else {
+            th.classList.remove('sorted');
+            if (arrow) arrow.textContent = '⇅';
+        }
+    });
+}
+
 function updateKPIs() {
     const data = AppState.allData;
+    const total = data.length;
+    const open = data.filter(x => normStatus(x.status) === 'OPEN').length;
+    const progress = data.filter(x => normStatus(x.status) === 'PROGRESS').length;
+    const done = data.filter(x => normStatus(x.status) === 'DONE').length;
+    const highActive = data.filter(x => normPriority(x.priority) === 'HIGH' && normStatus(x.status) !== 'DONE').length;
+    const backlog = open + progress;
+    const rate = total > 0 ? Math.round((done / total) * 100) : 0;
+
     const uniqueAreas = new Set(
         data.map(x => cleanArea(x.area).toLowerCase()).filter(Boolean)
     );
-    setKpiValue('totalCount', data.length);
-    setKpiValue('openCount', data.filter(x => normStatus(x.status) === 'OPEN').length);
-    setKpiValue('progressCount', data.filter(x => normStatus(x.status) === 'PROGRESS').length);
-    setKpiValue('doneCount', data.filter(x => normStatus(x.status) === 'DONE').length);
+
+    setKpiValue('totalCount', total);
+    setKpiValue('openCount', open);
+    setKpiValue('progressCount', progress);
+    setKpiValue('doneCount', done);
     setKpiValue('areaCount', uniqueAreas.size);
+
+    $('highActiveCount').textContent = highActive;
+    $('activeBacklogCount').textContent = backlog;
+    $('completionRateText').textContent = `${rate}%`;
 }
 
 function renderTable() {
@@ -1725,12 +2028,18 @@ function renderTable() {
         const safeId = escapeHtml(item.id || '');
         const timeInfo = parseTimeParts(item.jam);
         const hasNote = Boolean(String(item.keterangan || '').trim());
+        const age = getTicketAgeInfo(item);
+        const isCritical = pr === 'HIGH' && st !== 'DONE';
 
         const tr = document.createElement('tr');
+        if (isCritical) tr.classList.add('row-critical');
         tr.style.animationDelay = `${Math.min(idx * 0.03, 0.3)}s`;
         tr.innerHTML = `
             <td><span class="ticket-id">${safeId || '-'}</span></td>
-            <td>${escapeHtml(formatDateInput(item.tanggal) || '-')}<br><span style="color:var(--neon-cyan); font-family:var(--font-tech); font-weight:700; font-size:12px;">${escapeHtml(timeInfo.display)}</span></td>
+            <td>
+                ${escapeHtml(formatDateInput(item.tanggal) || '-')} • <span style="color:var(--neon-cyan); font-family:var(--font-tech); font-weight:700; font-size:12px;">${escapeHtml(timeInfo.display)}</span>
+                ${age.text ? `<br><span class="age-tag ${age.isStale ? 'stale' : ''}">${escapeHtml(age.text)}</span>` : ''}
+            </td>
             <td style="font-weight:600; color:var(--text-main);">${escapeHtml(item.requestor || '-')}</td>
             <td style="font-family:var(--font-tech); font-size:13px; font-weight:700; color:var(--text-main);">${escapeHtml(cleanArea(item.area) || '-')}</td>
             <td>
@@ -1775,6 +2084,7 @@ function openDetailModal(id) {
     const timeInfo = parseTimeParts(item.jam);
     const dateStr = formatDateInput(item.tanggal) || '-';
     const areaStr = cleanArea(item.area) || '-';
+    const age = getTicketAgeInfo(item);
     const isReq = Auth.getRole() === 'requestor';
 
     $('detailModalTitle').textContent = `Inspeksi Tiket // ${item.id || '-'}`;
@@ -1782,7 +2092,7 @@ function openDetailModal(id) {
         <div class="detail-grid">
             <div class="detail-item">
                 <div class="detail-label">Tanggal &amp; Jam</div>
-                <div class="detail-value">${escapeHtml(dateStr)} • <strong style="color:var(--cyber-yellow);">${escapeHtml(timeInfo.display)}</strong></div>
+                <div class="detail-value">${escapeHtml(dateStr)} • <strong style="color:var(--cyber-yellow);">${escapeHtml(timeInfo.display)}</strong>${age.text ? ` <span style="color:var(--text-muted); font-size:12px;">(${escapeHtml(age.text)})</span>` : ''}</div>
             </div>
             <div class="detail-item">
                 <div class="detail-label">Requestor</div>
@@ -2046,7 +2356,7 @@ function showToast(msg, type = 'success') {
     c.appendChild(t);
     setTimeout(() => {
         t.style.opacity = '0';
-        t.style.transform = 'translateX(24px)';
+        t.style.transform = 'translateX(20px)';
         setTimeout(() => t.remove(), 220);
     }, 3200);
 }
@@ -2061,6 +2371,28 @@ $('togglePassword').addEventListener('click', () => {
 $('btnNowTime').addEventListener('click', () => {
     setDefaultDateTime();
     showToast('Waktu diperbarui ke saat ini.', 'success');
+});
+
+$('btnFilterHighOpen').addEventListener('click', () => {
+    $('filterPriority').value = $('filterPriority').value === 'HIGH' ? '' : 'HIGH';
+    if ($('filterPriority').value === 'HIGH' && $('filterStatus').value === 'DONE') {
+        $('filterStatus').value = '';
+    }
+    applyFilters(true);
+});
+
+document.querySelectorAll('.data-table th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+        const field = th.getAttribute('data-sort');
+        if (!field) return;
+        if (AppState.sortField === field) {
+            AppState.sortDir = AppState.sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+            AppState.sortField = field;
+            AppState.sortDir = 'desc';
+        }
+        applyFilters(false);
+    });
 });
 
 $('loginForm').addEventListener('submit', async (e) => {
