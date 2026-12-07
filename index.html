@@ -102,6 +102,11 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     100% { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes modalIn {
+    0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .ind-enter { animation: panelFadeUp 0.36s var(--ease-ind) both; }
@@ -137,7 +142,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
         #181c22 14px,
         #181c22 24px
     );
-    opacity: 0.7;
+    opacity: 0.75;
     pointer-events: none;
 }
 
@@ -157,6 +162,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.5px;
+    flex-shrink: 0;
 }
 
 .brand-icon:hover {
@@ -181,7 +187,14 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     height: 8px;
     border-radius: 50%;
     background: var(--status-green);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
     animation: statusBlink 1.8s infinite;
+    flex-shrink: 0;
+}
+
+.live-indicator.offline {
+    background: var(--alert-red);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
 }
 
 .brand-subtitle {
@@ -190,7 +203,22 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-weight: 500;
 }
 
-.header-right { display: flex; align-items: center; gap: 12px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.sync-pill {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-steel);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 
 .clock {
     font-family: var(--font-tech);
@@ -247,7 +275,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     text-transform: uppercase;
 }
 
-.container { max-width: 1500px; margin: auto; padding: 24px 24px 48px; }
+.container { max-width: 1520px; margin: auto; padding: 24px 24px 48px; }
 
 /* =========================================================
    LOGIN SCREEN
@@ -305,6 +333,27 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     margin: 4px 0 24px;
 }
 
+.password-wrap {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-tech);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.password-toggle:hover { color: var(--safety-amber); }
+
 /* =========================================================
    PAGE HEADING
 ========================================================= */
@@ -347,10 +396,10 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     padding-left: 15px;
 }
 
-.heading-actions { display: flex; gap: 10px; }
+.heading-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* =========================================================
-   KPI CARDS
+   KPI CARDS (CLICKABLE FILTER)
 ========================================================= */
 .kpi-grid {
     display: grid;
@@ -367,11 +416,20 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     display: flex;
     align-items: center;
     gap: 14px;
+    cursor: pointer;
+    position: relative;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
     border-color: var(--safety-amber);
+    background: var(--panel-elevated);
+}
+
+.kpi-card.active-kpi {
+    border-color: var(--safety-amber);
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.12), var(--panel-elevated));
+    box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35);
 }
 
 .kpi-icon {
@@ -428,7 +486,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     border: 1px solid var(--border-steel);
     border-radius: 6px;
     padding: 16px 18px;
-    height: 264px;
+    height: 268px;
     display: flex;
     flex-direction: column;
 }
@@ -461,7 +519,7 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
 }
 
 .top-area-card h3::after {
-    content: "AREA";
+    content: "KLIK FILTER";
     color: var(--safety-amber);
     background: var(--safety-amber-dim);
     border-color: rgba(234, 179, 8, 0.3);
@@ -483,18 +541,24 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     border: 1px solid var(--border-steel);
     border-left: 3px solid var(--safety-amber);
     font-size: 13px;
+    cursor: pointer;
     animation: rowSlide 0.28s var(--ease-ind) both;
 }
 
 .area-item:hover {
     transform: translateX(3px);
     border-color: var(--safety-amber);
+    background: var(--panel-elevated);
 }
 
 .area-name {
     font-size: 13px;
     font-weight: 600;
     color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 72%;
 }
 
 .pos-tag {
@@ -513,12 +577,13 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     border-radius: 3px;
     font-weight: 700;
     font-size: 11px;
+    flex-shrink: 0;
 }
 
 /* =========================================================
    MAIN GRID & FORMS
 ========================================================= */
-.main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+.main-grid { display: grid; grid-template-columns: 385px 1fr; gap: 18px; align-items: start; }
 
 .card {
     background: var(--panel-bg);
@@ -527,12 +592,19 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     overflow: hidden;
 }
 
+.card.edit-mode {
+    border-color: var(--status-green);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+}
+
 .card-header {
     padding: 14px 18px;
     border-bottom: 1px solid var(--border-steel);
     background: var(--panel-elevated);
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .card-title {
@@ -548,6 +620,18 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     font-size: 12px;
     color: var(--text-secondary);
     margin-top: 2px;
+}
+
+.edit-mode-badge {
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--status-green-dim);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+    text-transform: uppercase;
 }
 
 .card-body { padding: 18px; }
@@ -577,9 +661,9 @@ button, input, select, textarea, .card, .kpi-card, .action-btn, .area-item, .dat
     outline: none;
 }
 
-.form-control[readonly] {
+.form-control[readonly], .form-control:disabled {
     background: rgba(56, 189, 248, 0.06);
-    border-color: rgba(56, 189, 248, 0.28);
+    border-color: rgba(56, 189, 248, 0.25);
     color: var(--steel-cyan);
     font-family: var(--font-tech);
     font-size: 12px;
@@ -615,7 +699,7 @@ textarea { resize: vertical; min-height: 84px; }
     gap: 6px;
 }
 
-.btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
 .btn:active:not(:disabled) { transform: scale(0.98); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -629,6 +713,12 @@ textarea { resize: vertical; min-height: 84px; }
     background: var(--status-green);
     border-color: #86efac;
     color: #0b1910;
+}
+
+.btn-danger {
+    background: var(--alert-red);
+    border-color: #fca5a5;
+    color: #ffffff;
 }
 
 .btn-secondary {
@@ -662,7 +752,7 @@ textarea { resize: vertical; min-height: 84px; }
 .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 12px; }
 
 .table-wrapper { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; min-width: 840px; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 860px; }
 
 .data-table th {
     background: #14181e;
@@ -685,10 +775,29 @@ textarea { resize: vertical; min-height: 84px; }
     vertical-align: middle;
 }
 
-.data-table tbody tr { animation: rowSlide 0.26s var(--ease-ind) both; }
+.data-table tbody tr {
+    animation: rowSlide 0.26s var(--ease-ind) both;
+    cursor: pointer;
+}
 
 .data-table tbody tr:hover {
-    background: rgba(234, 179, 8, 0.05);
+    background: rgba(234, 179, 8, 0.06);
+}
+
+.desc-cell {
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-main);
+}
+
+.note-indicator {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--steel-cyan);
+    font-family: var(--font-tech);
 }
 
 .ticket-id {
@@ -738,6 +847,7 @@ textarea { resize: vertical; min-height: 84px; }
     font-size: 12px;
 }
 .action-btn:hover { background: var(--panel-elevated); border-color: var(--safety-amber); color: var(--safety-amber); }
+.action-btn.view:hover { border-color: var(--steel-cyan); color: var(--steel-cyan); }
 .action-btn.del:hover { background: var(--alert-red-dim); border-color: var(--alert-red); color: #fca5a5; }
 
 /* =========================================================
@@ -807,6 +917,112 @@ textarea { resize: vertical; min-height: 84px; }
     cursor: not-allowed;
 }
 
+/* =========================================================
+   MODALS (DETAIL & DELETE CONFIRM)
+========================================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 13, 17, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 520px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-steel);
+    border-top: 3px solid var(--safety-amber);
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: modalIn 0.24s var(--ease-ind) both;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 14px 18px;
+    background: var(--panel-elevated);
+    border-bottom: 1px solid var(--border-steel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-title {
+    font-family: var(--font-tech);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-main);
+}
+
+.modal-close {
+    background: transparent;
+    border: 1px solid var(--border-steel);
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.modal-close:hover { border-color: var(--alert-red); color: var(--alert-red); }
+
+.modal-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.detail-item {
+    background: var(--input-bg);
+    border: 1px solid var(--border-steel);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.detail-item.full { grid-column: 1 / -1; }
+
+.detail-label {
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 13px;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.modal-footer {
+    padding: 12px 18px;
+    background: var(--input-bg);
+    border-top: 1px solid var(--border-steel);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
 /* Toast & Loading */
 .toast-container { position: fixed; top: 80px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; width: 320px; }
 .toast {
@@ -868,9 +1084,10 @@ textarea { resize: vertical; min-height: 84px; }
     .topbar { padding: 0 16px; }
     .container { padding: 16px; }
 }
-@media(max-width: 540px) {
+@media(max-width: 640px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .clock { display: none; }
+    .clock, .sync-pill { display: none; }
+    .detail-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -881,11 +1098,12 @@ textarea { resize: vertical; min-height: 84px; }
     <div class="brand">
         <div class="brand-icon">WR</div>
         <div>
-            <div class="brand-title"><span class="live-indicator"></span>Work Request System PRO</div>
+            <div class="brand-title"><span id="liveIndicator" class="live-indicator"></span>Work Request System PRO</div>
             <div class="brand-subtitle">Engineering Maintenance // PT Kobin Keramik Industri</div>
         </div>
     </div>
     <div class="header-right">
+        <div id="syncStatus" class="sync-pill">READY</div>
         <div id="clock" class="clock">00:00:00</div>
         <div class="user-box">
             <div class="user-avatar" id="userAvatar">U</div>
@@ -905,12 +1123,14 @@ textarea { resize: vertical; min-height: 84px; }
         <h1>Login Sistem</h1>
         <p>Autentikasi Engineering Maintenance</p>
         <form id="loginForm">
-            <div class="form-group" id="urlGroup" style="display:none;">
-                <label class="form-label">Apps Script URL</label>
-                <input id="scriptUrlInput" class="form-control" type="url" placeholder="https://script.google.com/...">
+            <div class="form-group"><label class="form-label">Username</label><input id="username" class="form-control" type="text" autocomplete="username" required></div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div class="password-wrap">
+                    <input id="password" class="form-control" type="password" autocomplete="current-password" style="padding-right:56px;" required>
+                    <button type="button" id="togglePassword" class="password-toggle">LIHAT</button>
+                </div>
             </div>
-            <div class="form-group"><label class="form-label">Username</label><input id="username" class="form-control" type="text" required></div>
-            <div class="form-group"><label class="form-label">Password</label><input id="password" class="form-control" type="password" required></div>
             <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%; margin-top: 8px; padding: 11px;" type="submit">Masuk Sistem</button>
         </form>
     </div>
@@ -924,18 +1144,18 @@ textarea { resize: vertical; min-height: 84px; }
             <p>Monitoring Permintaan Perbaikan &amp; Preventive Maintenance</p>
         </div>
         <div class="heading-actions">
-            <button id="btnExport" class="btn btn-outline">Export CSV</button>
+            <button id="btnExport" class="btn btn-outline" title="Export data sesuai filter aktif">Export CSV</button>
             <button id="btnRefresh" class="btn btn-primary">Refresh Data</button>
         </div>
     </div>
 
     <!-- KPI CARDS -->
     <section class="kpi-grid">
-        <div class="kpi-card kpi-total ind-enter" style="animation-delay: 0.06s;"><div class="kpi-icon">#</div><div><div class="kpi-label">TOTAL TIKET</div><div id="totalCount" class="kpi-number">0</div></div></div>
-        <div class="kpi-card kpi-open ind-enter" style="animation-delay: 0.1s;"><div class="kpi-icon">!</div><div><div class="kpi-label">OPEN</div><div id="openCount" class="kpi-number">0</div></div></div>
-        <div class="kpi-card kpi-progress ind-enter" style="animation-delay: 0.14s;"><div class="kpi-icon">⚙</div><div><div class="kpi-label">PROGRESS</div><div id="progressCount" class="kpi-number">0</div></div></div>
-        <div class="kpi-card kpi-done ind-enter" style="animation-delay: 0.18s;"><div class="kpi-icon">✓</div><div><div class="kpi-label">SELESAI</div><div id="doneCount" class="kpi-number">0</div></div></div>
-        <div class="kpi-card kpi-area ind-enter" style="animation-delay: 0.22s;"><div class="kpi-icon">📍</div><div><div class="kpi-label">TOTAL AREA</div><div id="areaCount" class="kpi-number">0</div></div></div>
+        <div class="kpi-card kpi-total ind-enter" data-filter-status="" title="Tampilkan semua tiket" style="animation-delay: 0.06s;"><div class="kpi-icon">#</div><div><div class="kpi-label">TOTAL TIKET</div><div id="totalCount" class="kpi-number">0</div></div></div>
+        <div class="kpi-card kpi-open ind-enter" data-filter-status="OPEN" title="Filter status OPEN" style="animation-delay: 0.1s;"><div class="kpi-icon">!</div><div><div class="kpi-label">OPEN</div><div id="openCount" class="kpi-number">0</div></div></div>
+        <div class="kpi-card kpi-progress ind-enter" data-filter-status="PROGRESS" title="Filter status PROGRESS" style="animation-delay: 0.14s;"><div class="kpi-icon">⚙</div><div><div class="kpi-label">PROGRESS</div><div id="progressCount" class="kpi-number">0</div></div></div>
+        <div class="kpi-card kpi-done ind-enter" data-filter-status="DONE" title="Filter status DONE" style="animation-delay: 0.18s;"><div class="kpi-icon">✓</div><div><div class="kpi-label">SELESAI</div><div id="doneCount" class="kpi-number">0</div></div></div>
+        <div class="kpi-card kpi-area ind-enter" data-filter-status="RESET" title="Reset semua filter" style="animation-delay: 0.22s;"><div class="kpi-icon">📍</div><div><div class="kpi-label">TOTAL AREA</div><div id="areaCount" class="kpi-number">0</div></div></div>
     </section>
 
     <!-- ANALYTICS CHARTS & TOP AREA -->
@@ -956,10 +1176,13 @@ textarea { resize: vertical; min-height: 84px; }
 
     <!-- FORM & TABLE -->
     <section class="main-grid">
-        <div class="card ind-enter" style="animation-delay: 0.38s;">
+        <div id="formCard" class="card ind-enter" style="animation-delay: 0.38s;">
             <div class="card-header">
-                <div id="formTitle" class="card-title">Buat Work Request</div>
-                <div class="card-subtitle">Form pengajuan perbaikan mesin &amp; peralatan</div>
+                <div>
+                    <div id="formTitle" class="card-title">Buat Work Request</div>
+                    <div class="card-subtitle">Form pengajuan perbaikan mesin &amp; peralatan</div>
+                </div>
+                <span id="editModeBadge" class="edit-mode-badge hidden">MODE EDIT</span>
             </div>
             <div class="card-body">
                 <form id="jobForm">
@@ -979,8 +1202,12 @@ textarea { resize: vertical; min-height: 84px; }
                         </div>
                     </div>
                     <div class="form-group"><label class="form-label">Requestor *</label><input id="requestor" class="form-control" type="text" required></div>
-                    <div class="form-group"><label class="form-label">Area / Mesin *</label><input id="area" class="form-control" type="text" placeholder="Contoh: Press 01 / Kiln Line 2" required></div>
-                    <div class="form-group"><label class="form-label">Deskripsi Kendala *</label><textarea id="deskripsi" required></textarea></div>
+                    <div class="form-group">
+                        <label class="form-label">Area / Mesin *</label>
+                        <input id="area" class="form-control" type="text" list="areaSuggestions" placeholder="Contoh: Press 01 / Kiln Line 2" required>
+                        <datalist id="areaSuggestions"></datalist>
+                    </div>
+                    <div class="form-group"><label class="form-label">Deskripsi Kendala *</label><textarea id="deskripsi" placeholder="Jelaskan gejala kerusakan atau kebutuhan perbaikan..." required></textarea></div>
                     
                     <div class="form-row">
                         <div class="form-group">
@@ -995,7 +1222,7 @@ textarea { resize: vertical; min-height: 84px; }
 
                     <div id="keteranganGroup" class="form-group">
                         <label class="form-label">Tindak Lanjut Teknisi</label>
-                        <textarea id="keterangan"></textarea>
+                        <textarea id="keterangan" placeholder="Catatan perbaikan, part yang diganti, atau PIC teknisi..."></textarea>
                     </div>
 
                     <div id="formActions" class="form-actions">
@@ -1009,11 +1236,13 @@ textarea { resize: vertical; min-height: 84px; }
 
         <div class="card ind-enter" style="animation-delay: 0.42s;">
             <div class="card-header">
-                <div class="card-title">Daftar Work Request Aktif</div>
-                <div class="card-subtitle">Sinkronisasi real-time dengan Google Sheets</div>
+                <div>
+                    <div class="card-title">Daftar Work Request Aktif</div>
+                    <div class="card-subtitle">Klik baris untuk melihat detail lengkap &amp; tindak lanjut teknisi</div>
+                </div>
             </div>
             <div class="filter-bar">
-                <div class="search-box"><span class="search-icon">🔍</span><input id="searchInput" class="form-control" type="text" placeholder="Cari tiket, area, requestor..."></div>
+                <div class="search-box"><span class="search-icon">🔍</span><input id="searchInput" class="form-control" type="text" placeholder="Cari tiket, area, requestor, kendala..."></div>
                 <select id="filterStatus" class="form-control"><option value="">Semua Status</option><option value="OPEN">Open</option><option value="PROGRESS">Progress</option><option value="DONE">Done</option></select>
                 <select id="filterPriority" class="form-control"><option value="">Semua Prioritas</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select>
                 <input id="filterDate" class="form-control" type="date">
@@ -1051,6 +1280,39 @@ textarea { resize: vertical; min-height: 84px; }
     </section>
 </main>
 
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="modal-header">
+            <div id="detailModalTitle" class="modal-title">Detail Work Request</div>
+            <button type="button" id="closeDetailModal" class="modal-close" title="Tutup">×</button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer">
+            <button type="button" id="detailEditBtn" class="btn btn-primary hidden">Edit Tiket</button>
+            <button type="button" id="detailCloseBtn" class="btn btn-secondary">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div id="deleteModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:420px; border-top-color:var(--alert-red);" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <div class="modal-title" style="color:#fca5a5;">Konfirmasi Hapus Tiket</div>
+            <button type="button" id="closeDeleteModal" class="modal-close" title="Tutup">×</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:13px; color:var(--text-main);">Apakah Anda yakin ingin menghapus tiket berikut secara permanen?</p>
+            <div id="deleteTargetInfo" class="detail-item"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Batal</button>
+            <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Hapus Tiket</button>
+        </div>
+    </div>
+</div>
+
 <div id="toastContainer" class="toast-container"></div>
 <div id="loadingOverlay" class="loading-overlay" style="display:none;"><div class="loading-box"><div class="spinner"></div><div id="loadingText" style="font-family:var(--font-tech); font-size:13px; font-weight:700; letter-spacing:0.8px; color:var(--safety-amber);">MEMPROSES DATA...</div></div></div>
 
@@ -1064,7 +1326,8 @@ const AppState = {
     filteredData: [],
     currentPage: 1,
     pageSize: 10,
-    isSubmitting: false
+    isSubmitting: false,
+    pendingDeleteId: null
 };
 
 function $(id) { return document.getElementById(id); }
@@ -1111,6 +1374,27 @@ function formatDateInput(val) {
     return '';
 }
 
+function parseTimeParts(val) {
+    const raw = String(val || '').trim();
+    const hmMatch = raw.match(/(\d{1,2}):(\d{2})/);
+    if (hmMatch && !raw.includes('T')) {
+        const hh = Math.min(23, Math.max(0, parseInt(hmMatch[1], 10) || 0));
+        const mm = Math.min(59, Math.max(0, parseInt(hmMatch[2], 10) || 0));
+        return {
+            hh: String(hh).padStart(2, '0'),
+            mm: String(mm).padStart(2, '0'),
+            display: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`
+        };
+    }
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) {
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return { hh, mm, display: `${hh}:${mm}` };
+    }
+    return { hh: '00', mm: '00', display: raw || '-' };
+}
+
 function setDefaultDateTime() {
     const now = new Date();
     const y = now.getFullYear();
@@ -1121,8 +1405,23 @@ function setDefaultDateTime() {
     $('menit').value = String(now.getMinutes()).padStart(2, '0');
 }
 
-function syncFormActionsLayout(isEditing) {
-    $('formActions').style.gridTemplateColumns = isEditing ? '1fr 1fr' : '1fr 1fr';
+function setSyncState(state, text) {
+    const pill = $('syncStatus');
+    const dot = $('liveIndicator');
+    pill.textContent = text;
+    if (state === 'error') {
+        dot.classList.add('offline');
+        pill.style.color = '#fca5a5';
+        pill.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    } else if (state === 'syncing') {
+        dot.classList.remove('offline');
+        pill.style.color = 'var(--safety-amber)';
+        pill.style.borderColor = 'var(--border-accent)';
+    } else {
+        dot.classList.remove('offline');
+        pill.style.color = '#86efac';
+        pill.style.borderColor = 'rgba(34, 197, 94, 0.35)';
+    }
 }
 
 function triggerIndReveal() {
@@ -1162,7 +1461,7 @@ function initCharts() {
             responsive: true,
             maintainAspectRatio: false,
             cutout: '66%',
-            animation: { duration: 550, easing: 'easeOutQuart' },
+            animation: { duration: 500, easing: 'easeOutQuart' },
             plugins: {
                 legend: {
                     position: 'bottom',
@@ -1187,7 +1486,7 @@ function initCharts() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 550, easing: 'easeOutQuart' },
+            animation: { duration: 500, easing: 'easeOutQuart' },
             plugins: { legend: { display: false } },
             scales: {
                 x: { grid: { display: false }, ticks: { color: '#e6ebf0', font: { family: 'Chakra Petch', weight: 'bold', size: 12 } } },
@@ -1211,6 +1510,18 @@ function updateChartsData(data) {
     priorityChartInstance.update();
 
     renderTopAreas(data);
+    updateAreaSuggestions(data);
+}
+
+function updateAreaSuggestions(data) {
+    const datalist = $('areaSuggestions');
+    datalist.innerHTML = '';
+    const unique = [...new Set(data.map(item => cleanArea(item.area)).filter(Boolean))].sort();
+    unique.forEach(area => {
+        const opt = document.createElement('option');
+        opt.value = area;
+        datalist.appendChild(opt);
+    });
 }
 
 function renderTopAreas(data) {
@@ -1236,24 +1547,40 @@ function renderTopAreas(data) {
         const div = document.createElement('div');
         div.className = 'area-item';
         div.style.animationDelay = `${Math.min(index * 0.04, 0.35)}s`;
+        div.title = `Klik untuk filter area: ${area}`;
         div.innerHTML = `
             <span class="area-name"><span class="pos-tag">#${index + 1}</span> ${escapeHtml(area)}</span>
             <span class="area-count">${count} TIKET</span>
         `;
+        div.addEventListener('click', () => {
+            $('searchInput').value = area;
+            applyFilters(true);
+            showToast(`Filter area: ${area}`, 'success');
+        });
         container.appendChild(div);
     });
 }
 
 const Auth = {
+    KEYS: ['wr_isLoggedIn', 'wr_userRole', 'wr_userName', 'isLoggedIn', 'userRole', 'userName'],
     login(u) {
-        localStorage.setItem('isLoggedIn', 'true');
-        localStorage.setItem('userRole', u.role || 'requestor');
-        localStorage.setItem('userName', u.name || u.username);
+        localStorage.setItem('wr_isLoggedIn', 'true');
+        localStorage.setItem('wr_userRole', u.role || 'requestor');
+        localStorage.setItem('wr_userName', u.name || u.username);
     },
-    logout() { localStorage.clear(); location.reload(); },
-    isLoggedIn() { return localStorage.getItem('isLoggedIn') === 'true'; },
-    getRole() { return (localStorage.getItem('userRole') || 'requestor').toLowerCase(); },
-    getName() { return localStorage.getItem('userName') || ''; }
+    logout() {
+        Auth.KEYS.forEach(k => localStorage.removeItem(k));
+        location.reload();
+    },
+    isLoggedIn() {
+        return localStorage.getItem('wr_isLoggedIn') === 'true' || localStorage.getItem('isLoggedIn') === 'true';
+    },
+    getRole() {
+        return (localStorage.getItem('wr_userRole') || localStorage.getItem('userRole') || 'requestor').toLowerCase();
+    },
+    getName() {
+        return localStorage.getItem('wr_userName') || localStorage.getItem('userName') || '';
+    }
 };
 
 function updateAuthUI() {
@@ -1291,6 +1618,7 @@ async function apiPost(payload) {
 }
 
 async function loadData() {
+    setSyncState('syncing', 'SYNCING...');
     $('loadingOverlay').style.display = 'flex';
     try {
         const res = await fetch(SCRIPT_URL + '?t=' + Date.now());
@@ -1299,14 +1627,26 @@ async function loadData() {
             AppState.allData = Array.isArray(json.data) ? json.data : [];
             applyFilters(false);
             updateChartsData(AppState.allData);
+            const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            setSyncState('ok', `SYNC ${nowStr}`);
         } else {
+            setSyncState('error', 'SYNC ERROR');
             showToast(json.message || 'Gagal memuat data dari server.', 'error');
         }
     } catch (err) {
+        setSyncState('error', 'OFFLINE');
         showToast('Gagal terhubung ke server.', 'error');
     } finally {
         $('loadingOverlay').style.display = 'none';
     }
+}
+
+function syncActiveKpiHighlight() {
+    const activeStatus = $('filterStatus').value;
+    document.querySelectorAll('.kpi-card').forEach(card => {
+        const cardStatus = card.getAttribute('data-filter-status');
+        card.classList.toggle('active-kpi', cardStatus !== 'RESET' && cardStatus === activeStatus);
+    });
 }
 
 function applyFilters(resetPage = true) {
@@ -1333,6 +1673,7 @@ function applyFilters(resetPage = true) {
     const totalPages = Math.max(1, Math.ceil(AppState.filteredData.length / AppState.pageSize));
     if (AppState.currentPage > totalPages) AppState.currentPage = totalPages;
 
+    syncActiveKpiHighlight();
     renderTable();
     renderPagination();
     updateKPIs();
@@ -1367,29 +1708,123 @@ function renderTable() {
         const st = normStatus(item.status);
         const pr = normPriority(item.priority);
         const safeId = escapeHtml(item.id || '');
+        const timeInfo = parseTimeParts(item.jam);
+        const hasNote = Boolean(String(item.keterangan || '').trim());
+
         const tr = document.createElement('tr');
         tr.style.animationDelay = `${Math.min(idx * 0.03, 0.3)}s`;
         tr.innerHTML = `
             <td><span class="ticket-id">${safeId || '-'}</span></td>
-            <td>${escapeHtml(formatDateInput(item.tanggal) || '-')}<br><span style="color:var(--safety-amber); font-family:var(--font-tech); font-weight:700; font-size:12px;">${escapeHtml(item.jam || '')}</span></td>
+            <td>${escapeHtml(formatDateInput(item.tanggal) || '-')}<br><span style="color:var(--safety-amber); font-family:var(--font-tech); font-weight:700; font-size:12px;">${escapeHtml(timeInfo.display)}</span></td>
             <td style="font-weight:600; color:var(--text-main);">${escapeHtml(item.requestor || '-')}</td>
             <td style="font-family:var(--font-tech); font-size:13px; font-weight:700; color:var(--text-main);">${escapeHtml(cleanArea(item.area) || '-')}</td>
-            <td>${escapeHtml(item.deskripsi || '-')}</td>
+            <td>
+                <div class="desc-cell" title="${escapeHtml(item.deskripsi || '')}">${escapeHtml(item.deskripsi || '-')}</div>
+                ${hasNote ? '<div class="note-indicator">↳ Ada tindak lanjut teknisi</div>' : ''}
+            </td>
             <td><span class="badge badge-${pr.toLowerCase()}">${pr}</span></td>
             <td><span class="badge badge-${st.toLowerCase()}">${st}</span></td>
-            <td>
-                ${!isReq ? `<div class="action-group"><button class="action-btn btn-edit-row" data-id="${safeId}" title="Edit Tiket">✎</button><button class="action-btn del btn-del-row" data-id="${safeId}" title="Hapus Tiket">×</button></div>` : '-'}
+            <td class="action-cell">
+                <div class="action-group">
+                    <button class="action-btn view btn-view-row" data-id="${safeId}" title="Lihat Detail">👁</button>
+                    ${!isReq ? `<button class="action-btn btn-edit-row" data-id="${safeId}" title="Edit Tiket">✎</button><button class="action-btn del btn-del-row" data-id="${safeId}" title="Hapus Tiket">×</button>` : ''}
+                </div>
             </td>
         `;
+
+        tr.addEventListener('click', (e) => {
+            if (e.target.closest('.action-cell')) return;
+            openDetailModal(item.id);
+        });
+
         tbody.appendChild(tr);
     });
 
+    tbody.querySelectorAll('.btn-view-row').forEach(btn => {
+        btn.addEventListener('click', () => openDetailModal(btn.getAttribute('data-id')));
+    });
     tbody.querySelectorAll('.btn-edit-row').forEach(btn => {
         btn.addEventListener('click', () => prepareEdit(btn.getAttribute('data-id')));
     });
     tbody.querySelectorAll('.btn-del-row').forEach(btn => {
-        btn.addEventListener('click', () => deleteTicket(btn.getAttribute('data-id')));
+        btn.addEventListener('click', () => openDeleteModal(btn.getAttribute('data-id')));
     });
+}
+
+function openDetailModal(id) {
+    const item = AppState.allData.find(x => String(x.id) === String(id));
+    if (!item) return;
+
+    const st = normStatus(item.status);
+    const pr = normPriority(item.priority);
+    const timeInfo = parseTimeParts(item.jam);
+    const isReq = Auth.getRole() === 'requestor';
+
+    $('detailModalTitle').textContent = `Detail Tiket — ${item.id || '-'}`;
+    $('detailModalBody').innerHTML = `
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-label">Tanggal &amp; Jam</div>
+                <div class="detail-value">${escapeHtml(formatDateInput(item.tanggal) || '-')} • <strong style="color:var(--safety-amber);">${escapeHtml(timeInfo.display)}</strong></div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Requestor</div>
+                <div class="detail-value" style="font-weight:600;">${escapeHtml(item.requestor || '-')}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Area / Mesin</div>
+                <div class="detail-value" style="font-family:var(--font-tech); font-weight:700;">${escapeHtml(cleanArea(item.area) || '-')}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Prioritas &amp; Status</div>
+                <div class="detail-value" style="display:flex; gap:6px; margin-top:2px;">
+                    <span class="badge badge-${pr.toLowerCase()}">${pr}</span>
+                    <span class="badge badge-${st.toLowerCase()}">${st}</span>
+                </div>
+            </div>
+            <div class="detail-item full">
+                <div class="detail-label">Deskripsi Kendala</div>
+                <div class="detail-value">${escapeHtml(item.deskripsi || '-')}</div>
+            </div>
+            <div class="detail-item full">
+                <div class="detail-label">Tindak Lanjut Teknisi</div>
+                <div class="detail-value" style="color:${item.keterangan ? 'var(--text-main)' : 'var(--text-muted)'};">${escapeHtml(item.keterangan || 'Belum ada catatan tindak lanjut.')}</div>
+            </div>
+        </div>
+    `;
+
+    const editBtn = $('detailEditBtn');
+    if (!isReq) {
+        editBtn.classList.remove('hidden');
+        editBtn.onclick = () => {
+            closeDetailModal();
+            prepareEdit(item.id);
+        };
+    } else {
+        editBtn.classList.add('hidden');
+    }
+
+    $('detailModal').classList.remove('hidden');
+}
+
+function closeDetailModal() {
+    $('detailModal').classList.add('hidden');
+}
+
+function openDeleteModal(id) {
+    const item = AppState.allData.find(x => String(x.id) === String(id));
+    if (!item) return;
+    AppState.pendingDeleteId = id;
+    $('deleteTargetInfo').innerHTML = `
+        <div class="detail-label">Target Penghapusan</div>
+        <div class="detail-value"><span class="ticket-id">${escapeHtml(item.id)}</span> — <strong>${escapeHtml(cleanArea(item.area) || '-')}</strong><br><span style="font-size:12px; color:var(--text-secondary);">${escapeHtml(item.deskripsi || '')}</span></div>
+    `;
+    $('deleteModal').classList.remove('hidden');
+}
+
+function closeDeleteModal() {
+    AppState.pendingDeleteId = null;
+    $('deleteModal').classList.add('hidden');
 }
 
 function renderPagination() {
@@ -1457,13 +1892,20 @@ async function submitJob(e) {
     if (AppState.isSubmitting) return;
 
     const editId = $('editTicketId').value.trim();
+    const areaVal = cleanArea($('area').value);
+    if (!areaVal) {
+        showToast('Nama area / mesin tidak valid.', 'error');
+        $('area').focus();
+        return;
+    }
+
     const payload = {
         action: editId ? 'update' : 'add',
         id: editId || undefined,
         tanggal: $('tanggal').value,
         jam: $('jam').value + ':' + $('menit').value,
         requestor: $('requestor').value.trim(),
-        area: cleanArea($('area').value),
+        area: areaVal,
         deskripsi: $('deskripsi').value.trim(),
         priority: normPriority($('priority').value),
         status: Auth.getRole() === 'requestor' && !editId ? 'OPEN' : normStatus($('status').value),
@@ -1478,7 +1920,7 @@ async function submitJob(e) {
     try {
         const res = await apiPost(payload);
         if (res.success) {
-            showToast(editId ? 'Work request berhasil diperbarui.' : 'Work request baru berhasil dikirim.', 'success');
+            showToast(editId ? `Tiket ${editId} berhasil diperbarui.` : 'Work request baru berhasil dikirim.', 'success');
             resetForm();
             await loadData();
         } else {
@@ -1498,6 +1940,8 @@ function prepareEdit(id) {
     const item = AppState.allData.find(x => String(x.id) === String(id));
     if (!item) return;
 
+    $('formCard').classList.add('edit-mode');
+    $('editModeBadge').classList.remove('hidden');
     $('formTitle').textContent = 'Edit Work Request';
     $('editTicketId').value = item.id;
     $('ticketPreview').value = item.id;
@@ -1505,12 +1949,9 @@ function prepareEdit(id) {
     const cleanDate = formatDateInput(item.tanggal);
     if (cleanDate) $('tanggal').value = cleanDate;
 
-    const rawJam = String(item.jam || '00:00');
-    const tParts = rawJam.split(':');
-    const hh = String(parseInt(tParts[0], 10) || 0).padStart(2, '0');
-    const mm = String(parseInt(tParts[1], 10) || 0).padStart(2, '0');
-    $('jam').value = hh;
-    $('menit').value = mm;
+    const timeInfo = parseTimeParts(item.jam);
+    $('jam').value = timeInfo.hh;
+    $('menit').value = timeInfo.mm;
 
     $('requestor').value = item.requestor || '';
     $('area').value = cleanArea(item.area);
@@ -1521,16 +1962,22 @@ function prepareEdit(id) {
 
     $('submitBtn').classList.add('hidden');
     $('updateBtn').classList.remove('hidden');
-    syncFormActionsLayout(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('resetBtn').textContent = 'Batal';
+    $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-async function deleteTicket(id) {
-    if (!confirm('Yakin ingin menghapus tiket ' + id + '?')) return;
+async function confirmDeleteTicket() {
+    const id = AppState.pendingDeleteId;
+    if (!id) return;
+    closeDeleteModal();
+
     $('loadingOverlay').style.display = 'flex';
     try {
         const res = await apiPost({ action: 'delete', id: id });
         if (res.success) {
+            if ($('editTicketId').value === String(id)) {
+                resetForm();
+            }
             showToast('Tiket ' + id + ' berhasil dihapus.', 'success');
             await loadData();
         } else {
@@ -1546,12 +1993,14 @@ async function deleteTicket(id) {
 function resetForm() {
     const currentReq = $('requestor').value;
     $('jobForm').reset();
+    $('formCard').classList.remove('edit-mode');
+    $('editModeBadge').classList.add('hidden');
     $('formTitle').textContent = 'Buat Work Request';
     $('editTicketId').value = '';
     $('ticketPreview').value = 'AUTO GENERATED BY SERVER';
     $('submitBtn').classList.remove('hidden');
     $('updateBtn').classList.add('hidden');
-    syncFormActionsLayout(false);
+    $('resetBtn').textContent = 'Reset';
     setDefaultDateTime();
     if (Auth.getRole() === 'requestor') {
         $('requestor').value = Auth.getName() || currentReq;
@@ -1572,6 +2021,13 @@ function showToast(msg, type = 'success') {
         setTimeout(() => t.remove(), 200);
     }, 3200);
 }
+
+$('togglePassword').addEventListener('click', () => {
+    const pwd = $('password');
+    const isHidden = pwd.type === 'password';
+    pwd.type = isHidden ? 'text' : 'password';
+    $('togglePassword').textContent = isHidden ? 'SEMBUNYI' : 'LIHAT';
+});
 
 $('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1603,6 +2059,41 @@ $('btnLogout').addEventListener('click', Auth.logout);
 $('resetBtn').addEventListener('click', resetForm);
 $('btnRefresh').addEventListener('click', loadData);
 
+$('closeDetailModal').addEventListener('click', closeDetailModal);
+$('detailCloseBtn').addEventListener('click', closeDetailModal);
+$('detailModal').addEventListener('click', (e) => {
+    if (e.target === $('detailModal')) closeDetailModal();
+});
+
+$('closeDeleteModal').addEventListener('click', closeDeleteModal);
+$('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+$('confirmDeleteBtn').addEventListener('click', confirmDeleteTicket);
+$('deleteModal').addEventListener('click', (e) => {
+    if (e.target === $('deleteModal')) closeDeleteModal();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeDetailModal();
+        closeDeleteModal();
+    }
+});
+
+document.querySelectorAll('.kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const targetStatus = card.getAttribute('data-filter-status');
+        if (targetStatus === 'RESET') {
+            $('searchInput').value = '';
+            $('filterStatus').value = '';
+            $('filterPriority').value = '';
+            $('filterDate').value = '';
+        } else {
+            $('filterStatus').value = ($('filterStatus').value === targetStatus) ? '' : targetStatus;
+        }
+        applyFilters(true);
+    });
+});
+
 $('pageSizeSelect').addEventListener('change', (e) => {
     AppState.pageSize = parseInt(e.target.value, 10) || 10;
     AppState.currentPage = 1;
@@ -1619,17 +2110,18 @@ $('clearFilter').addEventListener('click', () => {
 });
 
 $('btnExport').addEventListener('click', () => {
-    if (AppState.allData.length === 0) {
+    const exportSource = AppState.filteredData.length > 0 ? AppState.filteredData : AppState.allData;
+    if (exportSource.length === 0) {
         showToast('Tidak ada data untuk diexport.', 'error');
         return;
     }
     const headers = ['ID', 'Tanggal', 'Jam', 'Requestor', 'Area', 'Deskripsi', 'Priority', 'Status', 'Keterangan'];
     const lines = [headers.join(',')];
-    AppState.allData.forEach(row => {
+    exportSource.forEach(row => {
         const cols = [
             row.id,
             formatDateInput(row.tanggal),
-            row.jam,
+            parseTimeParts(row.jam).display,
             row.requestor,
             cleanArea(row.area),
             row.deskripsi,
@@ -1643,15 +2135,17 @@ $('btnExport').addEventListener('click', () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Work_Request_Data.csv';
+    const today = new Date().toISOString().slice(0, 10);
+    link.download = `Work_Request_Kobin_${today}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    showToast(`Berhasil export ${exportSource.length} data ke CSV.`, 'success');
 });
 
-['searchInput', 'filterStatus', 'filterPriority', 'filterDate'].forEach(id => {
-    $(id).addEventListener('input', () => applyFilters(true));
+$('searchInput').addEventListener('input', () => applyFilters(true));
+['filterStatus', 'filterPriority', 'filterDate'].forEach(id => {
     $(id).addEventListener('change', () => applyFilters(true));
 });
 
